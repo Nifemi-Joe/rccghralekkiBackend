@@ -1,0 +1,58 @@
+# Builds the API on GitHub and uploads it to cPanel over FTPS on every push to main.
+# Never uploads .env, node_modules, logs or storage — those stay on the server untouched.
+name: Deploy API to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run it from the Actions tab (also works on your phone)
+
+concurrency: deploy-api
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck and build
+        run: |
+          npx tsc --noEmit
+          npm run build
+
+      - name: Prepare the upload folder
+        run: |
+          mkdir -p deploy/tmp
+          cp -r dist package.json package-lock.json cpanel-entry.js db-tool.js deploy/
+          # A new restart.txt makes cPanel restart the app after the upload
+          date -u +"%Y-%m-%dT%H:%M:%SZ ${GITHUB_SHA}" > deploy/tmp/restart.txt
+
+      - name: Upload to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./deploy/
+          server-dir: ./
+
+      - name: Check the API is up
+        run: |
+          sleep 20
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://api.rccghralekki.com/health || true)
+            echo "health: $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "API did not answer 200 — if package.json changed, click 'Run NPM Install' in cPanel, then check stderr.log"
+          exit 1

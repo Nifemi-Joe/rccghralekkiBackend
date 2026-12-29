@@ -1,0 +1,43 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, pad=0.3, nodesep=0.35, ranksep=0.7, label="ChurchOS architecture and trust boundaries (dashed boxes)", labelloc=t, fontsize=16];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#3b5bdb", fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge  [color="#495057", fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_users { label="Untrusted: public internet"; style="dashed"; color="#adb5bd"; fontcolor="#495057";
+    staff  [label="Church staff\n(web browser)"];
+    member [label="Members\n(iOS / Android app)"];
+    public [label="Public visitors\n(giving, check-in, forms)"];
+  }
+
+  subgraph cluster_edge { label="Edge: Cloudflare (Turnstile bot check; proxy and TLS to confirm)"; style="dashed"; color="#f08c00"; fontcolor="#e67700";
+    cf [label="Cloudflare\nTurnstile · proxy (to confirm)", fillcolor="#fff4e6", color="#f08c00"];
+  }
+
+  subgraph cluster_host { label="Trusted: cPanel host (rccghralekki.com)"; style="dashed"; color="#3b5bdb"; fontcolor="#364fc7";
+    web [label="Web app (React)\nstatic files + .htaccess\nCSP · HSTS"];
+    api [label="ChurchOS API (Node/Express)\nPhusion Passenger\nsessions · permissions · rate limits\naudit log · jobs", fillcolor="#e7f5ff"];
+    subgraph cluster_db { label="Data: PostgreSQL (localhost only)"; style="dashed"; color="#2b8a3e"; fontcolor="#2b8a3e";
+      db [label="PostgreSQL\nchurch data · ledger\naudit hash chain", shape=cylinder, fillcolor="#ebfbee", color="#2b8a3e"];
+    }
+    local [label="Local backup folder\n(outside web root)", shape=folder, fillcolor="#f8f9fa", color="#868e96"];
+  }
+
+  subgraph cluster_third { label="Third-party processors (separate trust zones)"; style="dashed"; color="#c92a2a"; fontcolor="#c92a2a";
+    paystack [label="Paystack (NG)\npayments · transfers", fillcolor="#fff5f5", color="#c92a2a"];
+    sendchamp [label="Sendchamp (NG)\nSMS · WhatsApp", fillcolor="#fff5f5", color="#c92a2a"];
+    zoho [label="Zoho (DC by ZOHO_DC)\nmail · WhatsApp · voice\nCampaigns · Books · WorkDrive", fillcolor="#fff5f5", color="#c92a2a"];
+    email [label="Email fallbacks\nBrevo · Resend · SMTP", fillcolor="#fff5f5", color="#c92a2a"];
+    r2 [label="Cloudflare R2\nfiles + encrypted backups", fillcolor="#fff5f5", color="#c92a2a"];
+    expo [label="Expo push (US)\n→ APNs / FCM", fillcolor="#fff5f5", color="#c92a2a"];
+  }
+
+  staff -> cf [label="HTTPS"]; member -> cf [label="HTTPS"]; public -> cf [label="HTTPS"];
+  cf -> web; cf -> api [label="HTTPS · bearer token\nHttpOnly cookie (web)"];
+  web -> api [style=dotted, label="browser calls"];
+  api -> db [label="SQL (parameterised)"];
+  api -> local [label="AES-256-GCM files"];
+  api -> paystack [label="secret key · webhooks\n(HMAC-SHA512)"];
+  api -> sendchamp; api -> zoho; api -> email; api -> r2 [label="encrypted backups"];
+  api -> expo [label="push tokens"];
+  public -> paystack [style=dashed, label="card entry on\nhosted checkout"];
+}

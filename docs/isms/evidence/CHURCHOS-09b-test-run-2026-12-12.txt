@@ -1,0 +1,52 @@
+ChurchOS automated security checks — run 2026-12-12T17:26Z on the test environment (synthetic data, PostgreSQL 16, TZ Africa/Lagos)
+
+== Payouts (fake Paystack) ==
+PASS pause switch stops transfers
+PASS timeout leaves the batch processing
+PASS next run does not pay again while Paystack says pending
+PASS confirmed transfer is marked settled, not re-sent
+PASS transfer Paystack never received goes back to owed
+PASS refused transfer stays owed with the reason
+PASS amount above the limit is not sent
+
+== Guardian consent, uploads, spreadsheet parsing, retention ==
+PASS under-18 member refused without guardian
+PASS guardian and consent time recorded on the member
+PASS guardian consent written to consent log
+PASS editing a child with consent on file needs no re-entry (true)
+PASS adults need no guardian
+PASS changing a DOB to under 18 asks for guardian consent
+PASS PNG renamed to .csv is rejected
+PASS executable renamed to .xlsx is rejected
+PASS real CSV and XLSX are accepted
+PASS XLSX with a .csv name is rejected
+PASS XLSX statement parsed [["2026-12-01",12500,0],["2026-12-02",0,50]]
+PASS CSV with quoted comma parsed
+PASS a "__proto__" header cannot pollute objects
+PASS old .xls gets a clear message
+PASS platform retention run logged
+PASS church retention run logged with counts
+
+== Community forum ==
+ALL FORUM TESTS PASSED
+
+== Sessions (over HTTP; API process on Africa/Lagos, database on Europe/London — mismatched zones on purpose) ==
+PASS web login works
+PASS web response body carries no refresh token
+PASS refresh cookie is HttpOnly, SameSite=Strict, path-scoped
+PASS access token lasts 15 minutes
+PASS access token works
+PASS refresh via cookie works, no token in body
+PASS refresh cookie rotated
+PASS role change ends existing sessions (Your account details changed. Please sign in again.)
+PASS refresh refused after role change
+PASS mobile login returns refresh token in body
+PASS mobile session absolute limit is 60 days (mobile 60)
+PASS mobile refresh rotates token in body
+PASS sessions list shows this device
+PASS logout ends that session
+PASS logout-all ends every session
+PASS idle session cannot refresh
+PASS unchanged password hash keeps session
+PASS password change ends sessions
+PASS legacy token without a session is refused

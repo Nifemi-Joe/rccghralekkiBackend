@@ -1,0 +1,93 @@
+{
+  "app": "mobile",
+  "date": "2026-12-12",
+  "totals": {
+    "info": 0,
+    "low": 0,
+    "moderate": 8,
+    "high": 0,
+    "critical": 0,
+    "total": 8
+  },
+  "findings": [
+    {
+      "package": "@expo/fingerprint",
+      "severity": "moderate",
+      "range": ">=0.11.12-canary-20250303-4dba60e",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "package": "css-select",
+      "severity": "moderate",
+      "range": "2.1.0 - 6.0.0",
+      "fixAvailable": false,
+      "advisories": []
+    },
+    {
+      "package": "css-what",
+      "severity": "moderate",
+      "range": "2.0.0 - 8.0.0",
+      "fixAvailable": false,
+      "advisories": [
+        "css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)",
+        "css-what: Deeply nested selectors overflow the parser call stack",
+        "css-what: Serializing deeply nested selector ASTs exhausts the call stack"
+      ]
+    },
+    {
+      "package": "expo",
+      "severity": "moderate",
+      "range": ">=53.0.0-canary-20241211-61c49bd",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "package": "lucide-react-native",
+      "severity": "moderate",
+      "range": "*",
+      "fixAvailable": false,
+      "advisories": []
+    },
+    {
+      "package": "minimatch",
+      "severity": "moderate",
+      "range": "7.0.0 - 11.0.7",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        "minimatch has potential denial of service via globparts amplification",
+        "minimatch: minimatch.escape() output matches more or less than the literal input"
+      ]
+    },
+    {
+      "package": "react-native-qrcode-svg",
+      "severity": "moderate",
+      "range": ">=6.1.1",
+      "fixAvailable": {
+        "name": "react-native-qrcode-svg",
+        "version": "6.1.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "package": "react-native-svg",
+      "severity": "moderate",
+      "range": ">=10.1.0",
+      "fixAvailable": false,
+      "advisories": []
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "app": "api",
+  "date": "2026-12-12",
+  "totals": {
+    "info": 0,
+    "low": 0,
+    "moderate": 6,
+    "high": 0,
+    "critical": 0,
+    "total": 6
+  },
+  "findings": [
+    {
+      "package": "archiver",
+      "severity": "moderate",
+      "range": "0.20.0 - 7.0.1",
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "3.4.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "package": "archiver-utils",
+      "severity": "moderate",
+      "range": ">=0.2.0",
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "3.4.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "package": "exceljs",
+      "severity": "moderate",
+      "range": ">=0.3.1",
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "3.4.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "package": "glob",
+      "severity": "moderate",
+      "range": "<=14.0.5",
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "3.4.0",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces"
+      ]
+    },
+    {
+      "package": "uuid",
+      "severity": "moderate",
+      "range": "<11.1.1",
+      "fixAvailable": {
+        "name": "uuid",
+        "version": "14.0.3",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided"
+      ]
+    },
+    {
+      "package": "zip-stream",
+      "severity": "moderate",
+      "range": "0.8.0 - 6.0.1",
+      "fixAvailable": true,
+      "advisories": []
+    }
+  ]
+}

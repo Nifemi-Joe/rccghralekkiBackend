@@ -1,0 +1,21 @@
+digraph D {
+  graph [rankdir=LR, fontname="Helvetica", pad=0.3, nodesep=0.3, ranksep=0.6, label="Personal data flows", labelloc=t, fontsize=16];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#3b5bdb", fontname="Helvetica", fontsize=10];
+  edge [color="#495057", fontname="Helvetica", fontsize=8];
+  subgraph cluster_in { label="Collected from"; style=dashed; color="#adb5bd";
+    s1 [label="Staff entry & imports\n(members, first timers)"]; s2 [label="Self-service forms\n(profile links, QR sign-up)"];
+    s3 [label="Check-in\n(desk, QR, app)"]; s4 [label="Givers\n(online giving page)"]; s5 [label="Absence notices,\nprivacy requests"];
+  }
+  db [label="ChurchOS database\n(per-church records)", shape=cylinder, fillcolor="#ebfbee", color="#2b8a3e"];
+  subgraph cluster_out { label="Disclosed to (processors)"; style=dashed; color="#c92a2a";
+    o1 [label="Sendchamp / Zoho\nphone numbers + message text"]; o2 [label="Zoho / Brevo / Resend / SMTP\nemail address + content"];
+    o3 [label="Paystack\ngiver name, email, amount"]; o4 [label="Zoho Books (optional)\nledger entries"];
+    o5 [label="Cloudflare R2 / WorkDrive\nencrypted backups, documents"]; o6 [label="Expo push\ndevice token + notification text"];
+  }
+  subgraph cluster_end { label="End of life"; style=dashed; color="#868e96";
+    e1 [label="Retention job (nightly)\nredact / anonymise / delete"]; e2 [label="Erasure request\n(anonymise, keep totals)"];
+  }
+  s1 -> db; s2 -> db; s3 -> db; s4 -> db; s5 -> db;
+  db -> o1; db -> o2; db -> o3; db -> o4; db -> o5; db -> o6;
+  db -> e1; db -> e2;
+}

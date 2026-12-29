@@ -1,0 +1,43 @@
+# Security checks on every push and pull request (Secure Development Guide:
+# "dependency audit and secret scan on every build; the build fails on a
+# critical finding"; ISO 27001 A.8.8, A.8.28).
+name: security
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 5 * * 1' # weekly, to catch new advisories on unchanged code
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # scan the whole history, not just the last commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependencies:
+    name: Build, audit and licences
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install exactly what the lock file says
+        run: npm ci
+      - name: Type-check and build
+        run: npm run build --if-present
+      - name: Dependency audit (fails on critical)
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Licence list (evidence item 8)
+        run: npx --yes license-checker-rseidelsohn --production --summary --excludePrivatePackages --onlyAllow "MIT;ISC;Apache-2.0;BSD-2-Clause;BSD-3-Clause;0BSD;BlueOak-1.0.0;CC0-1.0;CC-BY-4.0;Unlicense;Python-2.0;MPL-2.0"

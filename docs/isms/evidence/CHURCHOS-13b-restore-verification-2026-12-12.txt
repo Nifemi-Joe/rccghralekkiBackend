@@ -1,0 +1,10 @@
+PASS members (all fields incl. guardian consent) identical (f0f3ff402ba343348bb1bb170cec8361)
+PASS users (except password) identical (e8f84be37f91b43a1ee9b817fb20fb87)
+PASS forum threads and posts identical (666a1f284480f9b38c4483e5a50dbfd9)
+PASS consent records identical (f6a64df261d76ea82c2f384ab7c199b2)
+PASS giving payments identical (0d53b9a259fc161d0da580ef42a766ae)
+users needing password reset: 16 of 16
+usable password hashes restored: 0
+audit chain breaks after restore (fd8a841c-f883-4129-a3bc-3d6f71c9c659): 0
+audit chain breaks after restore (7cbd0894-bd34-4682-840c-ea3e04a76930): 0
+ledger: unbalanced entries in restored copy: 0
